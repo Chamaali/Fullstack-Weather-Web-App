@@ -1,0 +1,17 @@
+body {
+  background: #fafafa;
+  color: #1a1a1a;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #1a1a1a;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 4px;
+}
+
+input {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
