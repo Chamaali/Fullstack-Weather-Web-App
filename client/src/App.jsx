@@ -2,20 +2,41 @@ import { useState } from "react";
 
 export default function App() {
   const [city, setCity] = useState("");
-
-  // TODO (candidate): add whatever state you need for the result,
-  // loading, and error handling.
+  const [error, setError] = useState(null);
+  const [temperature, setTemperature] = useState(null);
+  const [windspeed, setWindspeed] = useState(null);
+  const [condition, setCondition] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   function handleSearch() {
-    // TODO (candidate): call your backend endpoint here, e.g.
-    //   fetch(`http://localhost:3001/api/weather?city=${encodeURIComponent(city)}`)
-    // Show a loading state while it's in flight, and handle errors
-    // (city not found, network failure, etc.) sensibly.
-    console.log("search for:", city);
+    setLoading(true);
+
+    const fetchWeather = async () => {
+      try {
+        const response = await fetch(`http://localhost:3001/api/weather?city=${city}`);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch");
+        } else {
+          const data = await response.json();
+
+          setTemperature(data.temperature);
+          setWindspeed(data.windspeed);
+          setCondition(data.condition);
+        }
+      } catch (error) {
+        setError("Error fetching weather data");
+      }
+    };
+
+    fetchWeather();
+    setLoading(false);
   }
 
   return (
-    <div style={{ maxWidth: 420, margin: "60px auto", fontFamily: "sans-serif" }}>
+    <div
+      style={{ maxWidth: 420, margin: "60px auto", fontFamily: "sans-serif" }}
+    >
       <h1>Weather Lookup</h1>
 
       <div style={{ display: "flex", gap: 8 }}>
@@ -31,8 +52,11 @@ export default function App() {
           Search
         </button>
       </div>
-
-      {/* TODO (candidate): render loading / error / result below */}
+      <p>{error}</p>
+      <p>{loading && "Loading..."}</p>
+      <p>{temperature && `Temperature: ${temperature}°C`}</p>
+      <p>{windspeed && `Windspeed: ${windspeed} m/s`}</p>
+      <p>{condition && `Condition: ${condition}`}</p>
     </div>
   );
 }
